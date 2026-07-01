@@ -1,0 +1,29 @@
+Phân tích đoạn mã nguồn Legacy Code của hàm verifyLoanEligibility(user). Xác định các điều kiện đang được kiểm tra (trạng thái tài khoản, tuổi, thu nhập, điểm tín dụng, nợ xấu). Chỉ ra các vấn đề của đoạn code như Arrow Anti-Pattern, if-else lồng nhau nhiều tầng, sử dụng biến trung gian result và những khó khăn trong việc bảo trì, mở rộng.
+
+Đề xuất phương án tái cấu trúc hàm verifyLoanEligibility(user) bằng kỹ thuật Guard Clauses. Giải thích nguyên lý "Nếu sai thì return ngay" thay vì "Nếu đúng thì đi tiếp". So sánh ưu điểm của Guard Clauses với cách viết if-else lồng nhau.
+
+Refactor toàn bộ hàm verifyLoanEligibility(user) theo nguyên tắc Guard Clauses với các yêu cầu:
+
+Không sử dụng biến trung gian result
+Không sử dụng else
+Không lồng if bên trong if
+Mỗi điều kiện sai phải return ngay lập tức
+Cuối hàm chỉ còn một câu lệnh return thành công.
+
+Sinh bộ dữ liệu kiểm thử (Mock Data) cho hàm verifyLoanEligibility(user) bao gồm tối thiểu các trường hợp:
+
+Khách hàng đủ điều kiện
+Tài khoản bị khóa
+Chưa đủ 18 tuổi
+Thu nhập dưới 10 triệu
+Điểm tín dụng ≤ 600
+Có nợ xấu
+
+Tạo file test_report.md liệt kê:
+
+Mock Data đã sử dụng
+Expected Result
+Actual Result
+PASS/FAIL
+Tổng kết số lượng test case và kết luận hệ thống đã xử lý đúng các trường hợp chặn khoản vay.
+
